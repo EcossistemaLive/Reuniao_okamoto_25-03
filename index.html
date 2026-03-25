@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ata Estratégica Okamoto - Live Consultoria</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* ==========================================================================
+           1. NÚCLEO DA IDENTIDADE VISUAL - LIVE CONSULTORIA V6.0
+           ========================================================================== */
+        :root {
+            /* Atmosfera */
+            --live-deep: #06192a;
+            --live-bg-texture: rgba(6, 25, 42, 0.95);
+            
+            /* Superfícies (Refractive Glass) */
+            --live-glass: rgba(10, 36, 61, 0.65);
+            --live-glass-hover: rgba(15, 45, 75, 0.85);
+            --glass-blur: blur(20px);
+            
+            /* Luz & Ação */
+            --live-accent: #00e800;
+            --live-accent-dim: rgba(0, 232, 0, 0.1);
+            --kinetic-gradient: linear-gradient(90deg, #ffffff 0%, #e2e8f0 50%, #00e800 100%);
+            
+            /* Bordas e Sombras */
+            --border-subtle: rgba(255, 255, 255, 0.06);
+            --border-active: rgba(0, 232, 0, 0.3);
+            --shadow-elevation: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--live-deep);
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(0, 232, 0, 0.03), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(0, 232, 0, 0.03), transparent 25%);
+            font-family: 'Poppins', sans-serif;
+            color: #ffffff;
+            line-height: 1.6;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* ==========================================================================
+           2. LAYOUT DE ROLAGEM VERTICAL (CONTAINERS)
+           ========================================================================== */
+        .page-wrapper {
+            width: 100%;
+            max-width: 1100px;
+            padding: 60px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 40px; /* Espaçamento entre as seções */
+        }
+
+        .section-block {
+            background: var(--live-glass);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--border-subtle);
+            border-radius: 24px;
+            padding: 50px 60px;
+            box-shadow: var(--shadow-elevation);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .section-block:hover {
+            border-color: var(--border-active);
+            transform: translateY(-2px);
+        }
+
+        /* Efeito visual sutil no topo de cada bloco */
+        .section-block::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--live-accent), transparent);
+            opacity: 0.2;
+        }
+
+        /* ==========================================================================
+           3. TIPOGRAFIA CINÉTICA
+           ========================================================================== */
+        h1, h2, h3, h4 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+        }
+
+        .kinetic-title {
+            background: var(--kinetic-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% auto;
+            animation: kineticFlow 8s linear infinite;
+        }
+
+        @keyframes kineticFlow {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        .section-title {
+            font-size: 32px;
+            margin-bottom: 30px;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .section-title i {
+            color: var(--live-accent);
+            font-size: 28px;
+        }
+
+        p {
+            font-size: 16px;
+            color: #cbd5e1;
+            margin-bottom: 20px;
+        }
+
+        .analytical-text p {
+            font-family: 'Merriweather', serif;
+            font-size: 16px;
+            color: #e2e8f0;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        /* ==========================================================================
+           4. COMPONENTES V6.0
+           ========================================================================== */
+        
+        /* Cabeçalho do Documento */
+        .doc-header {
+            text-align: center;
+            padding: 40px 0 20px 0;
+        }
+
+        .doc-header img {
+            max-width: 280px;
+            margin-bottom: 40px;
+            filter: drop-shadow(0 0 15px rgba(0, 232, 0, 0.15));
+        }
+
+        .doc-header h1 {
+            font-size: 54px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .doc-header .subtitle {
+            font-size: 20px;
+            color: #94a3b8;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Grids para Cards */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            border-color: var(--live-accent);
+            background: var(--live-accent-dim);
+        }
+
+        .glass-card .icon-wrapper {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: rgba(0, 232, 0, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+
+        .glass-card i {
+            color: var(--live-accent);
+            font-size: 20px;
+        }
+
+        .glass-card h3 {
+            font-size: 20px;
+            color: #ffffff;
+            margin-bottom: 12px;
+        }
+
+        .glass-card p {
+            font-size: 15px;
+            margin-bottom: 0;
+        }
+
+        /* Listas de Ação (Neon Lists) */
+        ul.neon-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        ul.neon-list li {
+            position: relative;
+            background: rgba(255,255,255,0.015);
+            padding: 18px 20px 18px 50px;
+            border-radius: 12px;
+            border-left: 3px solid transparent;
+            transition: all 0.2s ease;
+            font-size: 16px;
+            color: #e2e8f0;
+        }
+
+        ul.neon-list li:hover {
+            border-left-color: var(--live-accent);
+            background: rgba(255,255,255,0.04);
+        }
+
+        ul.neon-list li::before {
+            content: '\f054'; /* fa-chevron-right */
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            left: 20px;
+            top: 20px;
+            color: var(--live-accent);
+            font-size: 14px;
+        }
+
+        ul.neon-list strong {
+            color: var(--live-accent);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        /* Caixas de Destaque */
+        .highlight-box {
+            background: rgba(0, 232, 0, 0.03);
+            border: 1px dashed var(--live-accent);
+            padding: 25px;
+            border-radius: 16px;
+            margin-top: 20px;
+        }
+
+        .highlight-box h4 {
+            color: var(--live-accent);
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        /* Footer */
+        .live-footer {
+            text-align: center;
+            padding: 40px 0;
+            border-top: 1px solid var(--border-subtle);
+            margin-top: 40px;
+        }
+
+        .live-footer p {
+            font-size: 14px;
+            color: #64748b;
+        }
+
+        .live-footer strong {
+            color: var(--live-accent);
+            font-weight: 600;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .grid-2 { grid-template-columns: 1fr; }
+            .section-block { padding: 30px 20px; }
+            .doc-header h1 { font-size: 40px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="page-wrapper">
+
+        <!-- CABEÇALHO -->
+        <header class="doc-header">
+            <img src="https://raw.githubusercontent.com/Clebito2/ConsultoriaLive/main/Logo%20live%20oficial-21.png" alt="Live Consultoria">
+            <h1 class="kinetic-title">Ata Estratégica Okamoto</h1>
+            <p class="subtitle">Diretrizes Comerciais, Resoluções de Conflitos e Implantação de Inteligência Artificial para os próximos 60 dias da operação.</p>
+        </header>
+
+        <!-- SEÇÃO: DECISÕES CHAVE -->
+        <section class="section-block">
+            <h2 class="section-title kinetic-title"><i class="fa-solid fa-key"></i> Decisões Chave (Key Decisions)</h2>
+            
+            <div class="grid-2">
+                <div class="glass-card">
+                    <div class="icon-wrapper"><i class="fa-solid fa-handshake"></i></div>
+                    <h3>Relação Olvego</h3>
+                    <p>Ficou acordado presencialmente com a Olvego que os clientes da Okamoto, mesmo tendo assinado carta de autorização para a nova corretora concorrente, poderão continuar comprando de ambas as empresas.</p>
+                </div>
+                <div class="glass-card">
+                    <div class="icon-wrapper"><i class="fa-solid fa-scale-balanced"></i></div>
+                    <h3>Processo Judicial Interrompido</h3>
+                    <p>A equipe optou por não seguir com a via judicial após a resposta dos ex-funcionários. O foco passa a ser estritamente uma "disputa mercadológica" com preços competitivos e novas cartas de autorização sem exclusividade.</p>
+                </div>
+                <div class="glass-card">
+                    <div class="icon-wrapper"><i class="fa-solid fa-filter"></i></div>
+                    <h3>Limpeza de Carteira</h3>
+                    <p>Clientes que não assinarem a carta de autorização devem ser removidos da carteira do vendedor para o fornecedor específico, focando os esforços naqueles que desejam manter a parceria sob a nova diretriz comercial.</p>
+                </div>
+                <div class="glass-card">
+                    <div class="icon-wrapper"><i class="fa-solid fa-microchip"></i></div>
+                    <h3>Assistente de IA Comercial</h3>
+                    <p>O projeto de estruturação de um assistente de Inteligência Artificial para o time comercial foi oficialmente adicionado e aprovado no escopo de trabalho dos próximos 60 dias.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO: ITENS DE AÇÃO -->
+        <section class="section-block">
+            <h2 class="section-title kinetic-title"><i class="fa-solid fa-list-check"></i> Itens de Ação (Action Items)</h2>
+            
+            <p style="margin-bottom: 25px; color: #94a3b8;">As tarefas abaixo devem ser conduzidas pelas respectivas lideranças nos próximos dias/semanas (prazos a definir).</p>
+
+            <ul class="neon-list">
+                <li><strong>@Cléber:</strong> Estruturar itens específicos do projeto de IA e fluxo de trabalho para os próximos 60 dias. Iniciar a análise para a criação do agente de IA, mapeando processos de análise do negócio.</li>
+                <li><strong>@Equipe da Okamoto:</strong> Pressionar a Olvego, argumentando que a carta de exclusividade da concorrente "não faz sentido" no contexto atual.</li>
+                <li><strong>@[Guilherme e Lucas]:</strong> Contatar Tarcísio em particular (não no grupo) para cobrar a lista atualizada de clientes com cartas assinadas e reforçar os compromissos assumidos em reunião.</li>
+                <li><strong>@[Time Comercial]:</strong> Preparar o novo modelo de carta de autorização (sem o termo "exclusividade") para ser enviado aos clientes de todas as indústrias. Orientar a equipe sobre a nova estratégia não-judicial.</li>
+                <li><strong>@[Guilherme]:</strong> Enviar a carta e comunicar a nova postura para os contatos relevantes nas indústrias, como Gilmar (Flora) e Clauton (Sebo Hidrolândia). Auxiliar cotando múltiplos produtos para os vendedores.</li>
+                <li><strong>@[Guilherme e Lucas]:</strong> Enviar o material de suporte do CRM Mercos para que a equipe de Luiz Portal possa treinar a IA assistente.</li>
+                <li><strong>@[Luiz Portal]:</strong> Ligar para Jonatas para agendar visita técnica à Olfar e iniciar processo de cadastramento.</li>
+                <li><strong>@[Luiz Portal]:</strong> Agendar videochamada com Jonatas Marostica para discutir próximos passos do projeto FS (sexta-feira, 9h) e andamento dos testes.</li>
+                <li><strong>@[Luiz Portal]:</strong> Conversar com Luan sobre suas preocupações e alinhar as expectativas sobre o andamento do processo de liderança. Enviar materiais de planejamento para o Cléber.</li>
+            </ul>
+        </section>
+
+        <!-- SEÇÃO: MINUTAS - CONFLITOS E OPERAÇÃO -->
+        <section class="section-block analytical-text">
+            <h2 class="section-title kinetic-title"><i class="fa-solid fa-comments"></i> Minutas: Gestão de Conflitos e Mercado</h2>
+            
+            <h3 style="color: #ffffff; margin: 30px 0 15px 0;">O Caso Olvego & Ex-funcionários</h3>
+            <p>Há um conflito em andamento devido à saída de dois ex-funcionários da Okamoto que abriram uma corretora concorrente (Terras Agronegócios). Eles utilizaram uma carta de autorização que, de forma velada, concedia "exclusividade", bloqueando cotações da Okamoto nas indústrias.</p>
+            <p><strong>A Nova Postura:</strong> A Okamoto abandona o confronto direto e a via judicial (considerada lenta, cerca de 5 a 6 anos, e de resultado incerto). A empresa adotará uma postura estritamente comercial: oferecerá uma nova carta (sem exclusividade) aos clientes. A pressão sobre as indústrias (Flora, Olvego, São Martinho, Sebo Hidrolândia) deve cessar para evitar desgastes. O cliente decide; se recusar a carta, a relação comercial para aquele fornecedor é encerrada pacificamente.</p>
+
+            <h3 style="color: #ffffff; margin: 30px 0 15px 0;">Expansão de Portfólio (Quebrando Crenças Limitantes)</h3>
+            <p>Foi debatida a necessidade urgente de a equipe de vendas superar a dependência exclusiva da venda de farelo de soja. A resistência em cotar múltiplos produtos (como caroço de algodão, sorgo, farinha de carne) foi classificada por Luiz Portal como uma "crença limitante". O sucesso recente de Luan (que vendeu farelo de algodão da Dreyfus após grande esforço) e a atuação de Henrique (que vende um portfólio variado) foram usados como exemplos de que a Okamoto precisa diversificar para não ficar estagnada.</p>
+        </section>
+
+        <!-- SEÇÃO: MINUTAS - NOVAS PARCERIAS -->
+        <section class="section-block analytical-text">
+            <h2 class="section-title kinetic-title"><i class="fa-solid fa-industry"></i> Minutas: Novas Parcerias e Indústrias</h2>
+            
+            <div class="grid-3" style="margin-top: 30px;">
+                <div class="glass-card">
+                    <h3 style="color: var(--live-accent); margin-bottom: 10px; font-size: 18px;">Indústria FS (Milho)</h3>
+                    <p style="font-size: 14px; font-family: 'Poppins', sans-serif;">Nova negociação em andamento com a esmagadora de milho FS. Reunião presencial agendada com Vitor Vidal na Okamoto para sexta-feira (9h). O modelo exato de parceria com corretoras será o foco da discussão.</p>
+                </div>
+                <div class="glass-card">
+                    <h3 style="color: var(--live-accent); margin-bottom: 10px; font-size: 18px;">Ju Paranã</h3>
+                    <p style="font-size: 14px; font-family: 'Poppins', sans-serif;">Necessidade de finalizar o acordo. A indústria estava concluindo obras e testes de esmagamento. Próximo passo: cadastrar clientes da Okamoto da região. Contato com Flávio está sendo intensificado.</p>
+                </div>
+                <div class="glass-card">
+                    <h3 style="color: var(--live-accent); margin-bottom: 10px; font-size: 18px;">Olfar</h3>
+                    <p style="font-size: 14px; font-family: 'Poppins', sans-serif;">Acompanhamento da Olfar em Porangatu (GO). Há receios de que concorrentes já tenham se antecipado. Luiz Portal agendará visita técnica com Jonatas/Laércio (Olfar) para iniciar cadastramentos de forma sutil.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO: INOVAÇÃO E IA -->
+        <section class="section-block analytical-text">
+            <h2 class="section-title kinetic-title"><i class="fa-solid fa-brain"></i> Inovação, CRM e Inteligência Artificial</h2>
+            
+            <p>A consultoria iniciou a migração para um modelo de gestão remota sistematizada. Para isso, a ferramenta de IA <strong>Plaud</strong> foi introduzida para auxiliar nos projetos, garantindo rastreabilidade e organização de dados estruturados.</p>
+
+            <p>Paralelamente, com a recente contratação do <strong>CRM Mercos</strong>, o escopo dos próximos 60 dias absorveu um projeto central: <strong>A criação de um Assistente Comercial via LLM (IA).</strong></p>
+
+            <ul class="neon-list" style="margin-top: 25px; font-family: 'Poppins', sans-serif;">
+                <li><strong>O Problema:</strong> Lentidão no sistema atual para cruzar dados de clientes (histórico de compras) durante negociações e dificuldade da equipe em interpretar relatórios de mercado (ex: Stonex).</li>
+                <li><strong>A Solução (Assistente IA):</strong> Alimentar uma inteligência artificial com relatórios do CRM Mercos e análises de mercado. O vendedor poderá consultar a IA em tempo real pelo celular (integração via WhatsApp será avaliada por Cléber).</li>
+                <li><strong>Capacidades:</strong> Sugerir abordagens de venda, prever necessidades com base no ciclo de consumo do cliente, e gerar mensagens ou vídeos sob demanda para treinamento contínuo da equipe.</li>
+            </ul>
+        </section>
+
+        <!-- SEÇÃO: ESTRATÉGIA FUTURA -->
+        <section class="section-block">
+            <h2 class="section-title kinetic-title"><i class="fa-solid fa-chess-knight"></i> Visão de Futuro: O Projeto "ByOff"</h2>
+            
+            <p style="font-size: 18px;">Luiz Portal apresentou o conceito <strong>"ByOff"</strong>, uma mudança de paradigma estrutural para a Okamoto.</p>
+
+            <div class="highlight-box">
+                <h4>O que é o ByOff?</h4>
+                <p style="margin-bottom: 0;">Neste modelo, a Okamoto deixaria de ser uma representante das indústrias (dependendo de comissões delas) para se tornar uma representante exclusiva <strong>do cliente</strong>. Sendo comissionada pelo cliente, a Okamoto ganha liberdade para atuar perante 100% do mercado, atuando como um hub completo de compras e inteligência de mercado para o comprador final.</p>
+            </div>
+
+            <p style="margin-top: 25px; color: #94a3b8; font-size: 15px;">
+                <strong>Nota de Rodapé Estratégica:</strong> A tomada de decisão sobre avançar 100% no ByOff, ou desenvolver fortemente a área de Comércio, está temporariamente adiada. A direção depende da confirmação de apetite e disposição da alta liderança (Okamoto) em investir recursos e tempo. Nos próximos 60 dias, o foco absoluto é validar a <strong>eficiência operacional</strong> e a reestruturação da equipe atual.
+            </p>
+        </section>
+
+        <!-- RODAPÉ -->
+        <footer class="live-footer">
+            <p>Documento gerado sob as diretrizes de <strong>Cléber</strong> para a <strong>Live Consultoria</strong>.<br>
+            Ata referente ao planejamento de eficiência e estruturação tecnológica.</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>
+```
